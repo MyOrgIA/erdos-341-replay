@@ -1,0 +1,24 @@
+erdos-341-replay — licensing and attribution notice
+====================================================
+
+Vendored formalization (src/ErdosProblems/Erdos341.lean,
+src/ErdosProblems/Erdos341/Proof.lean, src/ErdosProblems/Erdos341/Shield.lean):
+  plby/lean-proofs, commit 8822f7ddef30fadbd92e1c6ab4ed897af356af5e,
+  Apache License 2.0.  Upstream headers/toolchain pins kept verbatim.
+  Informal result: Zhiheng Li with GPT-5.6 Sol ("Counterexamples to Erdős
+  Problem 341", https://github.com/LiAlreadyExists/Erdos-341, proof claim
+  https://www.erdosproblems.com/forum/thread/341/proof-claims#proof-claim-200).
+  Formal authors: Aristotle / Boris Alexeev.
+
+FC statement (src/FC341.lean restatement, reference/FC341_snapshot.lean):
+  google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/341.lean,
+  Apache License 2.0.
+
+Bridge, controls, audit, harness and docs (src/Erdos341Bridge.lean,
+controls/, audit_341.lean, bridge_check.sh, README.md, NOTICE):
+  (c) 2026 DerFredy (l13ndr3@gmail.com), Apache License 2.0.
+  The bridge is a statement-level translation only; it contains no new
+  mathematical content beyond connecting the FC formulation to the vendored
+  formalization.  All mathematical credit for the counterexample belongs to
+  Z. Li (+ GPT-5.6 Sol); the formalization to plby/lean-proofs (Aristotle /
+  B. Alexeev); the statement to the Formal Conjectures authors.
