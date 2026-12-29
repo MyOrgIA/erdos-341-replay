@@ -87,7 +87,14 @@ theorem fc_erdos_341 :
     exact hgreedy
   obtain ⟨p, hp, hper⟩ := h a hmono (hpos 0) hev
   obtain ⟨M, hM⟩ := eventually_atTop.mp hper
-  exact haper ⟨M, p, hp, fun m hm => by exact_mod_cast hM m hm⟩
+  exact haper ⟨M, p, hp, fun m hm => by
+    refine Int.ofNat_inj.mp ?_
+    have s1 : a (m + p) ≤ a (m + p + 1) := le_of_lt (hmono (Nat.lt_succ_self (m + p)))
+    have s2 : a m ≤ a (m + 1) := le_of_lt (hmono (Nat.lt_succ_self m))
+    rw [Nat.cast_sub s1, Nat.cast_sub s2]
+    have h0 := hM m hm
+    push_cast at h0
+    exact h0⟩
 
 -- Build-time axiom gate: the build FAILS if `sorryAx` ever enters the list.
 /-- info: 'Erdos341Bridge.fc_erdos_341' depends on axioms: [propext, Classical.choice, Quot.sound] -/

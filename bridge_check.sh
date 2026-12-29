@@ -17,7 +17,7 @@ LOG="$REPO/bridge_check.log"
   LEAN=$(ls -d "$ELAN_HOME"/toolchains/*/bin/lean | head -1)
   LP="$REPO/.lake/build/lib/lean"
   for p in "$REPO"/.lake/packages/*/; do
-    if [ -d "$p/.lake/build/lib/lean" ]; then LP=$LP:$p/.lake/packages/$(basename "$p")/.lake/build/lib/lean; fi
+    if [ -d "$p/.lake/build/lib/lean" ]; then LP=$LP:"${p%/}/.lake/build/lib/lean"; fi
   done
   echo "[axiom-audit] LEAN_PATH=$LP"
   LEAN_PATH="$LP" taskset -c 0-3 nice -n 10 timeout 3600 "$LEAN" audit_341.lean 2>&1
